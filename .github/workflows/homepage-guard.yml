@@ -13,3 +13,5 @@ jobs:
         run: python3 scripts/check-homepage.py
       - name: Lead form posts with a mocked fetch only
         run: node scripts/test-leads.mjs
+      - name: Article pages reuse the homepage call button, form, chat, and tracking
+        run: python3 scripts/check-articles.py
