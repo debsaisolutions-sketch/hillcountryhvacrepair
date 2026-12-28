@@ -21,6 +21,7 @@ PLACEHOLDER_TOKENS = (
     "YOUR_FORM_ID",
     "REPLACE_WITH",
 )
+RETELL_API_KEY = re.compile(r"\bkey_[a-f0-9]{20,}\b", re.I)
 MANUS_MARKERS = ("manus-runtime", "spaceEditor", "/assets/index-")
 
 
@@ -94,6 +95,8 @@ def check_text(label: str, text: str) -> list[str]:
     problems = []
     if PHONE_555.search(text):
         problems.append(f"{label} contains a 555 phone number")
+    if RETELL_API_KEY.search(text):
+        problems.append(f"{label} contains a Retell API key")
     lowered = text.lower()
     if "formspree" in lowered:
         problems.append(f"{label} contains a formspree form endpoint")
