@@ -79,11 +79,18 @@
       color: #78716c;
     }
   </style>
+  <link rel="stylesheet" href="/css/article-lead.css" />
+  <script src="/js/hillcountry-tracking.js"></script>
+  <script src="/js/leads.js" defer></script>
 </head>
 <body>
+  <div class="article-callbar" role="region" aria-label="Call Hill Country HVAC">
+    Call now: <a href="tel:+18303077334">+1 (830) 307-7334</a> · 24/7 emergency AC &amp; heating
+  </div>
+  <div class="article-callbar-spacer" aria-hidden="true"></div>
   <div class="topbar">
     <a href="/">← hillcountryhvacrepair.com</a>
-    
+    <a class="phone" href="tel:+18303077334">+1 (830) 307-7334</a>
   </div>
   <article>
     <h1>Strange Sounds from Your HVAC System? Here's What Every Homeowner Should Know</h1>
@@ -130,9 +137,69 @@
     <div class="cta">
       <p>Local HVAC help for homeowners — practical guides and when to call a pro.</p>
       <a class="button" href="/">Visit home</a>
+      <a class="button article-callbtn" href="tel:+18303077334">Call +1 (830) 307-7334</a>
       <p style="margin-top:12px;margin-bottom:0;"><a href="/blog/index.html">Browse all articles →</a></p>
     </div>
-  </article>
+    <section class="article-lead" id="estimate">
+    <h2>Request a free HVAC estimate</h2>
+    <p>Tell us the town, the system, and what’s wrong. We’ll follow up during business hours. If the house is already hot or cold, call <a href="tel:+18303077334">+1 (830) 307-7334</a> instead of waiting on the form.</p>
+    <p><a class="article-callbtn" href="tel:+18303077334">Call +1 (830) 307-7334</a></p>
+    <form class="lead-form" method="post">
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" />
+
+      <label for="area">Town</label>
+      <select id="area" name="area" required>
+      <option value="">Select a town</option>
+      <option>Kerrville</option>
+      <option>Fredericksburg</option>
+      <option>Boerne</option>
+      <option>Comfort</option>
+      <option>Ingram</option>
+      <option>Center Point</option>
+      <option>Bandera</option>
+      <option>Hunt</option>
+      <option>Leakey</option>
+      <option>Rocksprings</option>
+      <option>Mason</option>
+      <option>Other</option>
+      </select>
+
+      <label for="service">Service</label>
+      <select id="service" name="service" required>
+      <option value="">Select a service</option>
+      <option>Emergency AC repair</option>
+      <option>Furnace &amp; heating repair</option>
+      <option>HVAC maintenance</option>
+      <option>AC system installation</option>
+      <option>Heating system installation</option>
+      <option>Indoor air quality</option>
+      <option>Ductless mini-split</option>
+      <option>Not sure yet</option>
+      </select>
+
+      <label for="message">What’s going on?</label>
+      <textarea id="message" name="message" rows="5" placeholder="Town, system age if you know it, and whether you have cooling, heat, or neither."></textarea>
+
+      <div class="hp-field" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button class="btn" type="submit">Request free estimate</button>
+      <p id="form-success" class="form-success" role="status"></p>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </form>
+  </section>
+
+</article>
   <footer>
     <p>© 2026 hillcountryhvacrepair.com</p>
     <p><a href="/">Home</a> · <a href="/blog/index.html">Blog</a></p>

@@ -10,11 +10,77 @@
     h1 { color: #333; }
     p { margin-bottom: 1em; }
   </style>
+  <link rel="stylesheet" href="/css/article-lead.css" />
+  <script src="/js/hillcountry-tracking.js"></script>
+  <script src="/js/leads.js" defer></script>
 </head>
 <body>
+  <div class="article-callbar" role="region" aria-label="Call Hill Country HVAC">
+    Call now: <a href="tel:+18303077334">+1 (830) 307-7334</a> · 24/7 emergency AC &amp; heating
+  </div>
+  <div class="article-callbar-spacer" aria-hidden="true"></div>
   <article>
     <h1>How Much Does It Cost to Replace an HVAC System? A Homeowner's Guide</h1>
     <h2>Understanding the True Cost of HVAC Replacement</h2><p>If your heating and cooling system has been struggling to keep up, you're probably wondering what it will cost to replace it. It's one of the biggest home investments you'll make, and the price tag can vary widely depending on several key factors. This guide breaks down what drives HVAC replacement costs so you can budget with confidence and avoid surprises.</p><h2>Average Cost Range for HVAC Replacement</h2><p>Most homeowners can expect to pay anywhere from <strong>$4,500 to $12,500</strong> for a full HVAC system replacement, including both the furnace or heat pump and the air conditioning unit. Simpler swaps, like replacing just an AC condenser, may fall on the lower end, while high-efficiency systems or homes requiring ductwork modifications can push costs higher. Every home is different, so the best way to get an accurate number is a professional in-home assessment.</p><h2>What Affects the Price?</h2><ul><li><strong>System size and capacity:</strong> A properly sized system for your square footage prevents energy waste and uneven comfort. Bigger homes typically require larger, more expensive units.</li><li><strong>Efficiency rating (SEER/AFUE):</strong> Higher efficiency systems cost more upfront but can significantly lower monthly utility bills over time.</li><li><strong>Type of system:</strong> Heat pumps, dual-fuel systems, and traditional split systems all come with different price points and long-term value.</li><li><strong>Ductwork condition:</strong> If your existing ducts are damaged, leaking, or outdated, repairs or replacement can add to the overall project cost.</li><li><strong>Installation complexity:</strong> Attic access, tight crawl spaces, or electrical upgrades can all influence labor costs.</li><li><strong>Brand and warranty:</strong> Premium brands often include longer warranties and better parts, which can affect price but also long-term reliability.</li></ul><h2>Signs You May Need a Replacement, Not a Repair</h2><p>Not every HVAC issue means you need a whole new system. However, certain signs suggest that repair costs may no longer be worth it:</p><ul><li>Your system is 12-15+ years old</li><li>You're facing frequent breakdowns or costly repairs</li><li>Your energy bills have steadily increased despite normal usage</li><li>Your home has uneven temperatures or poor airflow</li><li>Your system uses outdated refrigerant that's becoming harder to source</li></ul><p>If two or more of these apply to your home, it's worth scheduling a professional evaluation to compare repair versus replacement costs.</p><h2>Ways to Manage the Investment</h2><p>Replacing an HVAC system is a significant expense, but there are ways to make it more manageable:</p><ul><li><strong>Ask about financing options:</strong> Many HVAC companies offer flexible payment plans to spread out the cost.</li><li><strong>Look into rebates and tax credits:</strong> Energy-efficient systems often qualify for manufacturer rebates or federal/state incentives.</li><li><strong>Bundle maintenance plans:</strong> Some companies offer discounted installation when paired with an ongoing maintenance agreement, which can extend the life of your new system.</li><li><strong>Get multiple quotes:</strong> Comparing estimates helps ensure you're getting fair pricing and the right system for your home's needs.</li></ul><h2>Long-Term Value Beyond the Price Tag</h2><p>While the upfront cost matters, it's important to think about the long-term value a new system brings. Modern HVAC systems are significantly more energy-efficient than units from a decade ago, which means lower monthly utility bills. You'll also benefit from improved indoor air quality, quieter operation, smart thermostat compatibility, and fewer unexpected repair costs. When you factor in these savings and comfort improvements, a new system often pays for itself faster than homeowners expect.</p><h2>Getting an Accurate Estimate for Your Home</h2><p>Online calculators and rough estimates can give you a ballpark figure, but the only way to know your true replacement cost is through a professional assessment. A qualified technician will evaluate your home's square footage, insulation, ductwork, and comfort goals to recommend the right-sized system for your needs and budget.</p><h2>We're Here to Help</h2><p>Every home and budget is different, and you deserve a straightforward answer about what HVAC replacement will actually cost for your specific situation. Our team is happy to walk through your options, explain the pros and cons of different systems, and help you find a solution that fits your comfort needs and budget. Reach out to us today to schedule a consultation and get a clear, no-pressure estimate for your home.</p>
-  </article>
+    <section class="article-lead" id="estimate">
+    <h2>Request a free HVAC estimate</h2>
+    <p>Tell us the town, the system, and what’s wrong. We’ll follow up during business hours. If the house is already hot or cold, call <a href="tel:+18303077334">+1 (830) 307-7334</a> instead of waiting on the form.</p>
+    <p><a class="article-callbtn" href="tel:+18303077334">Call +1 (830) 307-7334</a></p>
+    <form class="lead-form" method="post">
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" />
+
+      <label for="area">Town</label>
+      <select id="area" name="area" required>
+      <option value="">Select a town</option>
+      <option>Kerrville</option>
+      <option>Fredericksburg</option>
+      <option>Boerne</option>
+      <option>Comfort</option>
+      <option>Ingram</option>
+      <option>Center Point</option>
+      <option>Bandera</option>
+      <option>Hunt</option>
+      <option>Leakey</option>
+      <option>Rocksprings</option>
+      <option>Mason</option>
+      <option>Other</option>
+      </select>
+
+      <label for="service">Service</label>
+      <select id="service" name="service" required>
+      <option value="">Select a service</option>
+      <option>Emergency AC repair</option>
+      <option>Furnace &amp; heating repair</option>
+      <option>HVAC maintenance</option>
+      <option>AC system installation</option>
+      <option>Heating system installation</option>
+      <option>Indoor air quality</option>
+      <option>Ductless mini-split</option>
+      <option>Not sure yet</option>
+      </select>
+
+      <label for="message">What’s going on?</label>
+      <textarea id="message" name="message" rows="5" placeholder="Town, system age if you know it, and whether you have cooling, heat, or neither."></textarea>
+
+      <div class="hp-field" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button class="btn" type="submit">Request free estimate</button>
+      <p id="form-success" class="form-success" role="status"></p>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </form>
+  </section>
+
+</article>
 </body>
 </html>

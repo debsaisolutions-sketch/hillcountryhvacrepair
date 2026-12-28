@@ -10,8 +10,15 @@
     h1 { color: #333; }
     p { margin-bottom: 1em; }
   </style>
+  <link rel="stylesheet" href="/css/article-lead.css" />
+  <script src="/js/hillcountry-tracking.js"></script>
+  <script src="/js/leads.js" defer></script>
 </head>
 <body>
+  <div class="article-callbar" role="region" aria-label="Call Hill Country HVAC">
+    Call now: <a href="tel:+18303077334">+1 (830) 307-7334</a> · 24/7 emergency AC &amp; heating
+  </div>
+  <div class="article-callbar-spacer" aria-hidden="true"></div>
   <article>
     <h1>Strange Sounds from Your HVAC System? Here's What Every Homeowner Should Know</h1>
     <p>Your HVAC system hums quietly in the background of daily life—until it doesn't. A sudden bang, squeal, or rattle can be alarming, and it's natural to wonder whether it's a minor quirk or a sign of a bigger problem brewing. The good news is that most unusual HVAC noises follow recognizable patterns, and understanding what they mean can help you decide whether to grab a wrench or grab the phone.</p>
@@ -54,6 +61,65 @@
 <p>Your HVAC system works hard year-round to keep your home comfortable, and unusual noises are its way of asking for attention before a small issue becomes an expensive repair. Staying alert to these sounds, performing basic maintenance, and knowing when to bring in a professional can add years to your system's life and peace of mind to your home.</p>
 
 <p>If your heating or cooling system has started making noises that don't sound quite right, we're here to help. Reach out to our team for a thorough inspection and honest guidance—because a quiet, reliably running HVAC system is what comfort should sound like.</p>
-  </article>
+    <section class="article-lead" id="estimate">
+    <h2>Request a free HVAC estimate</h2>
+    <p>Tell us the town, the system, and what’s wrong. We’ll follow up during business hours. If the house is already hot or cold, call <a href="tel:+18303077334">+1 (830) 307-7334</a> instead of waiting on the form.</p>
+    <p><a class="article-callbtn" href="tel:+18303077334">Call +1 (830) 307-7334</a></p>
+    <form class="lead-form" method="post">
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" />
+
+      <label for="area">Town</label>
+      <select id="area" name="area" required>
+      <option value="">Select a town</option>
+      <option>Kerrville</option>
+      <option>Fredericksburg</option>
+      <option>Boerne</option>
+      <option>Comfort</option>
+      <option>Ingram</option>
+      <option>Center Point</option>
+      <option>Bandera</option>
+      <option>Hunt</option>
+      <option>Leakey</option>
+      <option>Rocksprings</option>
+      <option>Mason</option>
+      <option>Other</option>
+      </select>
+
+      <label for="service">Service</label>
+      <select id="service" name="service" required>
+      <option value="">Select a service</option>
+      <option>Emergency AC repair</option>
+      <option>Furnace &amp; heating repair</option>
+      <option>HVAC maintenance</option>
+      <option>AC system installation</option>
+      <option>Heating system installation</option>
+      <option>Indoor air quality</option>
+      <option>Ductless mini-split</option>
+      <option>Not sure yet</option>
+      </select>
+
+      <label for="message">What’s going on?</label>
+      <textarea id="message" name="message" rows="5" placeholder="Town, system age if you know it, and whether you have cooling, heat, or neither."></textarea>
+
+      <div class="hp-field" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button class="btn" type="submit">Request free estimate</button>
+      <p id="form-success" class="form-success" role="status"></p>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </form>
+  </section>
+
+</article>
 </body>
 </html>

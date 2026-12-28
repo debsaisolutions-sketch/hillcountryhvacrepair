@@ -1,0 +1,150 @@
+/* Lead capture for article pages. Matches the homepage call bar, estimate
+   button, and form. Does not restyle article titles or body copy. */
+
+.article-callbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #f59e0b;
+  color: #1c1403;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
+.article-callbar a {
+  color: #1c1403;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.article-callbar-spacer {
+  height: 48px;
+}
+
+.article-lead {
+  margin: 28px 0 88px;
+  padding-top: 8px;
+  scroll-margin-top: 76px;
+}
+
+.article-lead h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.article-lead p {
+  margin: 0 0 0.9rem;
+}
+
+a.article-callbtn,
+.article-lead .btn {
+  display: inline-block;
+  background: #f59e0b;
+  color: #1c1403;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+}
+
+.cta a.article-callbtn {
+  margin-left: 8px;
+  margin-top: 10px;
+}
+
+a.article-callbtn:hover,
+.article-lead .btn:hover {
+  background: #d97706;
+}
+
+.article-lead .lead-form {
+  background: #fff;
+  border: 1px solid #e7e0d6;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.article-lead .lead-form label {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.article-lead .lead-form input,
+.article-lead .lead-form select,
+.article-lead .lead-form textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.article-lead .lead-form input:focus,
+.article-lead .lead-form select:focus,
+.article-lead .lead-form textarea:focus {
+  outline: 3px solid rgba(245, 158, 11, 0.45);
+  border-color: #d97706;
+}
+
+.article-lead .lead-form button {
+  margin-top: 10px;
+  justify-self: start;
+}
+
+.article-lead .hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.article-lead .form-success,
+.article-lead .form-error {
+  display: none;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.article-lead .form-success {
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.article-lead .form-error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+@media (max-width: 640px) {
+  .article-callbar {
+    font-size: 0.92rem;
+    padding: 8px 12px;
+  }
+
+  .article-callbar-spacer {
+    height: 68px;
+  }
+
+  .cta a.article-callbtn {
+    margin-left: 0;
+  }
+}
