@@ -13,3 +13,5 @@ jobs:
         run: python3 scripts/check-homepage.py
       - name: Lead form posts with a mocked fetch only
         run: node scripts/test-leads.mjs
+      - name: Retell bridge rejects foreign chats and unsigned messages
+        run: node scripts/test-retell-api.mjs
