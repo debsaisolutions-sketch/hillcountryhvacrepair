@@ -3,7 +3,10 @@
  * The Retell API key stays in RETELL_API_KEY and is never sent to the browser.
  */
 
+const crypto = require("crypto");
+
 const RETELL_API = "https://api.retellai.com";
+const CHAT_TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
 
 const hits = new Map();
 
@@ -17,6 +20,9 @@ function siteConfig() {
     chatAgentId: String(process.env.RETELL_CHAT_AGENT_ID || "").trim(),
     voiceAgentId: String(process.env.RETELL_VOICE_AGENT_ID || "").trim(),
     apiKey: String(process.env.RETELL_API_KEY || "").trim(),
+    chatTokenSecret:
+      String(process.env.RETELL_CHAT_TOKEN_SECRET || "").trim() ||
+      String(process.env.RETELL_API_KEY || "").trim(),
   };
 }
 
@@ -111,6 +117,39 @@ function safeChatId(value) {
   return typeof value === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(value);
 }
 
+function signChatToken(chatId, host, secret) {
+  const payload = Buffer.from(
+    JSON.stringify({
+      chatId,
+      host,
+      exp: Date.now() + CHAT_TOKEN_TTL_MS,
+    })
+  ).toString("base64url");
+  const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
+  return payload + "." + signature;
+}
+
+function readChatToken(token, host, secret) {
+  if (typeof token !== "string" || !secret) return "";
+  const splitAt = token.lastIndexOf(".");
+  if (splitAt <= 0) return "";
+  const payload = token.slice(0, splitAt);
+  const signature = token.slice(splitAt + 1);
+  const expected = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
+  const given = Buffer.from(signature);
+  const want = Buffer.from(expected);
+  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) return "";
+  let data;
+  try {
+    data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+  } catch (err) {
+    return "";
+  }
+  if (!data || data.host !== host || !safeChatId(data.chatId)) return "";
+  if (!Number.isFinite(data.exp) || Date.now() > data.exp) return "";
+  return data.chatId;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
@@ -190,15 +229,30 @@ module.exports = async function handler(req, res) {
         send(res, 502, { error: "The chat assistant could not start." });
         return;
       }
-      send(res, 200, { chat_id: created.data.chat_id });
+      send(res, 200, {
+        chat_id: created.data.chat_id,
+        chat_token: signChatToken(created.data.chat_id, host, config.chatTokenSecret),
+      });
       return;
     }
 
     if (action === "chat-message") {
-      const chatId = body.chat_id;
+      const chatId = readChatToken(body.chat_token, host, config.chatTokenSecret);
       const content = typeof body.content === "string" ? body.content.trim() : "";
-      if (!safeChatId(chatId) || !content || content.length > 2000) {
+      if (!chatId) {
+        send(res, 403, { error: "This chat session is not valid." });
+        return;
+      }
+      if (!content || content.length > 2000) {
         send(res, 400, { error: "Invalid chat message." });
+        return;
+      }
+      if (body.chat_id && body.chat_id !== chatId) {
+        send(res, 403, { error: "This chat session is not valid." });
+        return;
+      }
+      if (!rateLimit("msg:" + host + ":" + ip, 20, 10 * 60 * 1000)) {
+        send(res, 429, { error: "Please wait a few minutes before sending another message." });
         return;
       }
       const completion = await retellFetch(config.apiKey, "/create-chat-completion", {
@@ -218,9 +272,9 @@ module.exports = async function handler(req, res) {
     }
 
     if (action === "chat-end") {
-      const chatId = body.chat_id;
-      if (!safeChatId(chatId)) {
-        send(res, 400, { error: "Invalid chat." });
+      const chatId = readChatToken(body.chat_token, host, config.chatTokenSecret);
+      if (!chatId || (body.chat_id && body.chat_id !== chatId)) {
+        send(res, 403, { error: "This chat session is not valid." });
         return;
       }
       await retellFetch(config.apiKey, "/end-chat/" + encodeURIComponent(chatId), {
@@ -241,4 +295,6 @@ module.exports._test = {
   rateLimit,
   siteConfig,
   hits,
+  signChatToken,
+  readChatToken,
 };

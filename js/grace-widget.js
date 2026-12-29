@@ -7,8 +7,11 @@
 
   var ENDPOINT = "/api/retell";
   var EMITTER_SRC = "https://cdn.jsdelivr.net/npm/eventemitter3@5.0.1/dist/eventemitter3.umd.min.js";
+  var EMITTER_SRI = "sha384-EKPSn5YgH1WO3FSv595+ao25nCdyVqcObsCDGm5d/zWEEjX+5QTZPbDtUSZMTEgX";
   var SDK_SRC = "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.5/dist/index.umd.js";
+  var SDK_SRI = "sha384-40L2za7zJj6JuUi51OYhSGozmf+puNjEp/T+01GJOy4bRFsPWJ6ZiV5dOZrUnn1C";
   var chatId = "";
+  var chatToken = "";
   var callClient = null;
   var sdkPromise = null;
 
@@ -37,7 +40,7 @@
     });
   }
 
-  function loadScript(src) {
+  function loadScript(src, integrity) {
     return new Promise(function (resolve, reject) {
       var existing = document.querySelector('script[src="' + src + '"]');
       if (existing) {
@@ -46,6 +49,8 @@
       }
       var script = document.createElement("script");
       script.src = src;
+      script.integrity = integrity;
+      script.crossOrigin = "anonymous";
       script.async = true;
       script.onload = function () {
         resolve();
@@ -62,10 +67,10 @@
       return Promise.resolve();
     }
     if (sdkPromise) return sdkPromise;
-    sdkPromise = loadScript(EMITTER_SRC)
+    sdkPromise = loadScript(EMITTER_SRC, EMITTER_SRI)
       .then(function () {
         window.eventemitter3 = window.eventemitter3 || window.EventEmitter3;
-        return loadScript(SDK_SRC);
+        return loadScript(SDK_SRC, SDK_SRI);
       })
       .then(function () {
         if (!(window.retellClientJsSdk && window.retellClientJsSdk.RetellWebClient)) {
@@ -173,16 +178,17 @@
       input.value = "";
       addMessage(log, "user", text);
       sendBtn.disabled = true;
-      var start = chatId
-        ? Promise.resolve({ ok: true, data: { chat_id: chatId } })
+      var start = chatToken
+        ? Promise.resolve({ ok: true, data: { chat_id: chatId, chat_token: chatToken } })
         : post({ action: "chat-start" });
       start
         .then(function (started) {
-          if (!started.ok || !started.data.chat_id) {
+          if (!started.ok || !started.data.chat_id || !started.data.chat_token) {
             throw new Error(started.data.error || "Chat could not start.");
           }
           chatId = started.data.chat_id;
-          return post({ action: "chat-message", chat_id: chatId, content: text });
+          chatToken = started.data.chat_token;
+          return post({ action: "chat-message", chat_token: chatToken, content: text });
         })
         .then(function (reply) {
           if (!reply.ok) throw new Error(reply.data.error || "No reply.");
